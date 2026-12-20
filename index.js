@@ -2,6 +2,7 @@
 
 const { addLog, getLogs } = require("./logger");
 const mineflayer = require("mineflayer");
+const { autoVersionForge } = require("minecraft-protocol-forge"); // <-- BUNU EKLE
 const { Movements, pathfinder, goals } = require("mineflayer-pathfinder");
 const { GoalBlock } = goals;
 const config = require("./settings.json");
@@ -1218,10 +1219,12 @@ function createBot() {
       auth: config["bot-account"].type,
       host: config.server.ip,
       port: config.server.port,
-      version: botVersion,
+      version: false, // <-- botVersion yerine false yap
       hideErrors: false,
       checkTimeoutInterval: 600000,
     });
+
+    autoVersionForge(bot._client); // <-- BUNU EKLE
 
     bot.loadPlugin(pathfinder);
 
@@ -1945,7 +1948,7 @@ function sendDiscordWebhook(content, color = 0x0099ff) {
         description: content,
         color: color,
         timestamp: new Date().toISOString(),
-        footer: { text: "Slobos AFK Bot" },
+        footer: { text: "bnBurgir AFK Bot" },
       },
     ],
   });
